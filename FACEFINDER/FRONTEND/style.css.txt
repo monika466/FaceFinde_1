@@ -1,0 +1,131 @@
+/* Base Styles */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    color: #333;
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(90deg, #4facfe, #00f2fe);
+    color: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+header p {
+    font-size: 1.2em;
+    margin: 0;
+}
+
+main {
+    padding: 30px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.upload-section, .match-section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.upload-section:hover, .match-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+h2 {
+    color: #4facfe;
+    margin-bottom: 15px;
+}
+
+input[type="file"] {
+    display: block;
+    margin: 15px auto;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px dashed #4facfe;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+input[type="file"]:hover {
+    border-color: #00f2fe;
+    background: rgba(0,242,254,0.05);
+}
+
+.btn-gradient {
+    padding: 12px 25px;
+    font-size: 1em;
+    font-weight: bold;
+    background: linear-gradient(90deg, #ff512f, #dd2476);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    margin: 10px 5px;
+    transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(221,36,118,0.5);
+}
+
+.btn-download {
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.gallery img {
+    width: 160px;
+    height: 160px;
+    margin: 10px;
+    object-fit: cover;
+    border: 3px solid #4facfe;
+    border-radius: 10px;
+    transition: transform 0.3s, border 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.1);
+    border-color: #ff512f;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+    color: #555;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .upload-section, .match-section {
+        padding: 20px;
+    }
+    header h1 {
+        font-size: 2.2em;
+    }
+}

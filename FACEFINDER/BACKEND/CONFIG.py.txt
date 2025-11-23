@@ -1,0 +1,16 @@
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Folders
+UPLOAD_FOLDER = os.path.join(BASE_DIR, "../uploads")
+REFERENCE_FOLDER = os.path.join(UPLOAD_FOLDER, "references")
+PHOTOS_FOLDER = os.path.join(UPLOAD_FOLDER, "photos")
+MATCH_FOLDER = os.path.join(BASE_DIR, "../matching_faces")
+
+# Face recognition settings
+TOLERANCE = 0.5  # Lower = stricter match
+ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg"}
+
+# Log file path
+LOG_FILE = os.path.join(BASE_DIR, "match_log.txt")

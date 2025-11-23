@@ -1,0 +1,52 @@
+from flask import Flask, request, jsonify, send_from_directory, render_template
+from utils import allowed_file, save_file
+from face_matcher import match_faces
+from config import REFERENCE_FOLDER, PHOTOS_FOLDER, MATCH_FOLDER
+import os, zipfile
+
+app = Flask(__name__, static_folder="../frontend", template_folder="../frontend")
+
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+@app.route("/upload_reference", methods=["POST"])
+def upload_reference():
+    files = request.files.getlist("files[]")
+    uploaded = []
+    for file in files:
+        if file and allowed_file(file.filename):
+            save_file(file, REFERENCE_FOLDER)
+            uploaded.append(file.filename)
+    return jsonify({"uploaded": uploaded})
+
+@app.route("/upload_photo", methods=["POST"])
+def upload_photo():
+    files = request.files.getlist("files[]")
+    uploaded = []
+    for file in files:
+        if file and allowed_file(file.filename):
+            save_file(file, PHOTOS_FOLDER)
+            uploaded.append(file.filename)
+    return jsonify({"uploaded": uploaded})
+
+@app.route("/match_faces", methods=["GET"])
+def match_faces_route():
+    matched_files = match_faces()
+    return jsonify({"matched_files": matched_files})
+
+@app.route("/matching_faces/<filename>")
+def get_matching_file(filename):
+    return send_from_directory(MATCH_FOLDER, filename)
+
+@app.route("/download_matches", methods=["GET"])
+def download_matches():
+    zip_path = os.path.join(MATCH_FOLDER, "matched_images.zip")
+    with zipfile.ZipFile(zip_path, 'w') as zipf:
+        for file in os.listdir(MATCH_FOLDER):
+            if file.endswith((".jpg", ".jpeg", ".png")):
+                zipf.write(os.path.join(MATCH_FOLDER, file), file)
+    return send_from_directory(MATCH_FOLDER, "matched_images.zip")
+
+if __name__ == "__main__":
+    app.run(debug=True)

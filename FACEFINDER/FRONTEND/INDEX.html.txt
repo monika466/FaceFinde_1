@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FaceFinder - Smart Face Recognition</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>FaceFinder</h1>
+        <p>Detect and extract your face from photo collections effortlessly!</p>
+    </header>
+
+    <main>
+        <section class="upload-section">
+            <h2>Upload Reference Images</h2>
+            <input type="file" id="refImages" multiple>
+            <button class="btn-gradient" onclick="uploadReference()">Upload Reference</button>
+        </section>
+
+        <section class="upload-section">
+            <h2>Upload Photos to Scan</h2>
+            <input type="file" id="photos" multiple>
+            <button class="btn-gradient" onclick="uploadPhoto()">Upload Photos</button>
+        </section>
+
+        <section class="match-section">
+            <button class="btn-gradient" onclick="matchFaces()">Match Faces</button>
+            <button class="btn-gradient btn-download" onclick="downloadMatches()">Download All Matches</button>
+            <h2>Matched Images</h2>
+            <div id="matchedGallery" class="gallery"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 FaceFinder. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

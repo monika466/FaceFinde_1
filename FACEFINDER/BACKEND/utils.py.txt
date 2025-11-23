@@ -1,0 +1,22 @@
+import os
+from werkzeug.utils import secure_filename
+from config import REFERENCE_FOLDER, PHOTOS_FOLDER, MATCH_FOLDER, ALLOWED_EXTENSIONS, LOG_FILE
+from datetime import datetime
+
+# Ensure folders exist
+for folder in [REFERENCE_FOLDER, PHOTOS_FOLDER, MATCH_FOLDER]:
+    os.makedirs(folder, exist_ok=True)
+
+def allowed_file(filename):
+    return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
+
+def save_file(file, folder):
+    filename = secure_filename(file.filename)
+    path = os.path.join(folder, filename)
+    file.save(path)
+    return path
+
+def log_match(photo_name, matched=True):
+    with open(LOG_FILE, "a") as f:
+        status = "MATCHED" if matched else "NOT MATCHED"
+        f.write(f"{datetime.now()} - {photo_name} - {status}\n")

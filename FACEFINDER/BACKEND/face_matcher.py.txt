@@ -1,0 +1,45 @@
+import face_recognition
+import cv2
+import os
+from config import REFERENCE_FOLDER, PHOTOS_FOLDER, MATCH_FOLDER, TOLERANCE
+from utils import log_match
+from shutil import copy2
+
+def load_reference_encodings():
+    encodings = []
+    for file in os.listdir(REFERENCE_FOLDER):
+        path = os.path.join(REFERENCE_FOLDER, file)
+        image = face_recognition.load_image_file(path)
+        faces = face_recognition.face_encodings(image)
+        if faces:
+            encodings.append(faces[0])
+    return encodings
+
+def highlight_faces(image_path, face_locations, output_path):
+    image = cv2.imread(image_path)
+    for (top, right, bottom, left) in face_locations:
+        cv2.rectangle(image, (left, top), (right, bottom), (0, 255, 0), 2)
+    cv2.imwrite(output_path, image)
+
+def match_faces():
+    reference_encodings = load_reference_encodings()
+    matched_files = []
+
+    for file in os.listdir(PHOTOS_FOLDER):
+        path = os.path.join(PHOTOS_FOLDER, file)
+        image = face_recognition.load_image_file(path)
+        face_encodings = face_recognition.face_encodings(image)
+        face_locations = face_recognition.face_locations(image)
+
+        matched = False
+        for face in face_encodings:
+            results = face_recognition.compare_faces(reference_encodings, face, tolerance=TOLERANCE)
+            if True in results:
+                matched = True
+                output_path = os.path.join(MATCH_FOLDER, file)
+                highlight_faces(path, face_locations, output_path)
+                matched_files.append(file)
+                break
+
+        log_match(file, matched)
+    return matched_files
